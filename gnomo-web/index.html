@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GNOMO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --azul-profundo: #1F4E79;
+      --azul-claro: #BDD7EE;
+      --azul-fondo: #EBF3FB;
+      --verde-exito: #16A34A;
+      --verde-claro: #DCFCE7;
+      --blanco: #FFFFFF;
+      --gris-texto: #374151;
+      --gris-suave: #9CA3AF;
+    }
+    html, body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: var(--azul-fondo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--blanco);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(31, 78, 121, 0.10);
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      animation: subir 0.5s cubic-bezier(.22,.68,0,1.2) both;
+    }
+    @keyframes subir {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .header {
+      background: var(--azul-profundo);
+      padding: 32px 40px;
+      text-align: center;
+    }
+    .header-titulo { color: var(--blanco); font-size: 28px; font-weight: 700; letter-spacing: 3px; }
+    .header-subtitulo { color: var(--azul-claro); font-size: 12px; letter-spacing: 1.5px; margin-top: 6px; font-weight: 400; }
+    .body { padding: 40px; }
+    .icono-exito {
+      width: 64px; height: 64px;
+      background: var(--verde-claro);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      animation: escala 0.4s 0.3s cubic-bezier(.22,.68,0,1.4) both;
+    }
+    @keyframes escala {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .icono-exito svg { width: 32px; height: 32px; stroke: var(--verde-exito); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .titulo { color: var(--azul-profundo); font-size: 22px; font-weight: 600; text-align: center; margin-bottom: 12px; }
+    .descripcion { color: var(--gris-texto); font-size: 15px; line-height: 1.7; text-align: center; margin-bottom: 32px; }
+    .paso { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-top: 1px solid var(--azul-fondo); }
+    .paso:last-of-type { border-bottom: 1px solid var(--azul-fondo); margin-bottom: 32px; }
+    .paso-num {
+      min-width: 28px; height: 28px; border-radius: 50%;
+      background: var(--azul-profundo); color: var(--blanco);
+      font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .paso-texto { color: var(--gris-texto); font-size: 14px; line-height: 1.6; }
+    .paso-texto strong { color: var(--azul-profundo); font-weight: 500; }
+    .footer { padding: 20px 40px; background: var(--azul-fondo); border-top: 1px solid #D9E9F7; text-align: center; }
+    .footer p { color: var(--gris-suave); font-size: 12px; line-height: 1.6; }
+    #redirigiendo { display: none; text-align: center; padding: 40px; color: var(--gris-suave); font-size: 14px; }
+    @media (max-width: 480px) {
+      .header { padding: 24px; }
+      .body { padding: 28px 24px; }
+      .footer { padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="header-titulo">GNOMO</div>
+    <div class="header-subtitulo">GUÍA PARA EL NEURODESARROLLO MEDIANTE MISIONES Y OPORTUNIDADES</div>
+  </div>
+
+  <!-- ESTADO: CONFIRMACIÓN DE CUENTA -->
+  <div id="estado-confirmacion" class="body">
+    <div class="icono-exito">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1 class="titulo">Cuenta confirmada</h1>
+    <p class="descripcion">
+      Tu dirección de correo ha sido verificada exitosamente. Ya puedes iniciar sesión en GNOMO desde la aplicación de escritorio.
+    </p>
+    <div class="paso">
+      <div class="paso-num">1</div>
+      <div class="paso-texto">Abre la <strong>aplicación GNOMO</strong> en tu computador.</div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">2</div>
+      <div class="paso-texto">Ingresa tu <strong>nombre de usuario</strong> y <strong>contraseña</strong> en la pantalla de inicio de sesión.</div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">3</div>
+      <div class="paso-texto">Comienza a <strong>registrar y hacer seguimiento</strong> del desarrollo de tus pacientes.</div>
+    </div>
+  </div>
+
+  <!-- ESTADO: REDIRIGIENDO -->
+  <div id="redirigiendo">
+    Redirigiendo para restablecer contraseña...
+  </div>
+
+  <div class="footer">
+    <p>GNOMO · Semillero de Investigación Comba<br>Universidad Santiago de Cali · Facultad de Ingeniería</p>
+  </div>
+</div>
+
+<script>
+  // Detectar si viene un token de recovery en el hash o en los query params
+  function verificarTipo() {
+    var hash = window.location.hash.substring(1);
+    var hashParams = new URLSearchParams(hash);
+    var tipo = hashParams.get("type");
+    var token = hashParams.get("access_token");
+
+    // Si es recovery, redirigir a reset-password conservando el hash completo
+    if (tipo === "recovery" && token) {
+      document.getElementById("estado-confirmacion").style.display = "none";
+      document.getElementById("redirigiendo").style.display = "block";
+      window.location.href = "/reset-password" + window.location.hash;
+      return;
+    }
+
+    // Si hay error, mostrar igual la página de confirmación
+    // (el error ya fue manejado por Supabase antes de llegar aquí)
+  }
+
+  verificarTipo();
+</script>
+</body>
+</html>
